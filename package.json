@@ -1,6 +1,6 @@
 {
   "name": "ep_custom_css",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Injects custom CSS from settings.json into the page <head>",
   "main": "index.js",
   "engines": { "node": ">=18" },
