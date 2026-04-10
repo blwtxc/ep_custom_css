@@ -1,0 +1,28 @@
+name: Publish Package
+on:
+  release:
+    types: [created] # Triggered when you create a GitHub Release
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # CRITICAL: This allows the OIDC handshake
+    steps:
+      - uses: actions/checkout@v4
+      
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+          
+      - name: Install dependencies
+        run: npm ci # 'npm ci' is faster and more reliable in CI than 'npm install'
+        
+      - name: Publish to npm
+        run: npm publish --provenance --access public
+        env:
+          # Note: With Trusted Publishing, you often don't even need 
+          # a secret NPM_TOKEN, but most setups keep it for legacy safety.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
