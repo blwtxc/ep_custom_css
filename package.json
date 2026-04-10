@@ -6,6 +6,9 @@
   "engines": { "node": ">=18" },
   "author": "belowtoxic",
   "license": "ISC",
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "etherpad",
     "plugin",
